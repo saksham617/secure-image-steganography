@@ -1,0 +1,75 @@
+@import "tailwindcss";
+@config "../tailwind.config.js";
+
+@layer base {
+  :root {
+    --color-background: #F3F4F6;
+    --color-surface: #FFFFFF;
+    --color-text-main: #111827;
+    --color-text-muted: #4B5563;
+    --color-border: rgba(0, 0, 0, 0.15);
+    --color-border-hover: rgba(0, 0, 0, 0.3);
+    --color-glass-bg: rgba(255, 255, 255, 0.95);
+    --color-glass-hover: rgba(0, 0, 0, 0.05);
+    --scrollbar-track: #E5E7EB;
+    --scrollbar-thumb: #9CA3AF;
+    --scrollbar-thumb-hover: #6B7280;
+    --color-primary: #0284c7; /* Darker cyan/blue for white text contrast */
+    --color-secondary: #7e22ce; /* Darker purple for white text contrast */
+  }
+
+  .dark {
+    --color-background: #0B0F19;
+    --color-surface: #1A2333;
+    --color-text-main: #FFFFFF;
+    --color-text-muted: #9CA3AF;
+    --color-border: rgba(255, 255, 255, 0.1);
+    --color-border-hover: rgba(255, 255, 255, 0.3);
+    --color-glass-bg: rgba(26, 35, 51, 0.85);
+    --color-glass-hover: rgba(255, 255, 255, 0.05);
+    --scrollbar-track: #0B0F19;
+    --scrollbar-thumb: #1A2333;
+    --scrollbar-thumb-hover: #2a354b;
+    --color-primary: #00F0FF;
+    --color-secondary: #8A2BE2;
+  }
+
+  body {
+    @apply bg-background text-textMain antialiased font-sans transition-colors duration-300;
+    margin: 0;
+    min-height: 100vh;
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    @apply bg-glassBg backdrop-blur-xl border border-border shadow-lg dark:shadow-2xl transition-colors duration-300;
+  }
+  
+  .glass-input {
+    @apply bg-gray-50 dark:bg-background/50 border border-border hover:border-borderHover focus:border-primary focus:ring-1 focus:ring-primary rounded-lg outline-none transition-all duration-300 text-textMain placeholder:text-textMuted;
+  }
+  
+  .btn-primary {
+    @apply bg-gradient-to-r from-primary to-secondary hover:from-primary hover:to-secondary text-white font-semibold py-3 px-6 rounded-lg transition-all shadow-md dark:shadow-[0_0_15px_rgba(0,240,255,0.3)] hover:shadow-lg dark:hover:shadow-[0_0_25px_rgba(0,240,255,0.5)];
+  }
+  
+  .btn-outline {
+    @apply border border-border hover:border-borderHover hover:bg-glassHover text-textMain font-semibold py-3 px-6 rounded-lg transition-all duration-300;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
